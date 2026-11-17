@@ -270,6 +270,60 @@ This must be set in addition to <code>istio.io/use-waypoint</code>, when a cross
     </tr>
   </tbody>
 </table>
+<h2 id="IoIstioWaypointBackend">istio.io/waypoint-backend</h2>
+<table class="annotations">
+  <tbody>
+    <tr>
+      <th>Name</th>
+      <td><code>istio.io/waypoint-backend</code></td>
+    </tr>
+    <tr>
+      <th>Feature Status</th>
+      <td>Alpha</td>
+    </tr>
+    <tr>
+      <th>Resource Types</th>
+      <td>[Service ServiceEntry]</td>
+    </tr>
+    <tr>
+      <th>Description</th>
+      <td><p>When set on a resource, indicates that backend clusters and endpoints should be configured on
+the named waypoint, regardless of waypoint attachment status. Does not redirect traffic and
+does not create service filter chains or routes.</p>
+
+<p>The waypoint is assumed to be in the same namespace; for cross-namespace, see
+<code>istio.io/waypoint-backend-namespace</code>.</p>
+</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="IoIstioWaypointBackendNamespace">istio.io/waypoint-backend-namespace</h2>
+<table class="annotations">
+  <tbody>
+    <tr>
+      <th>Name</th>
+      <td><code>istio.io/waypoint-backend-namespace</code></td>
+    </tr>
+    <tr>
+      <th>Feature Status</th>
+      <td>Alpha</td>
+    </tr>
+    <tr>
+      <th>Resource Types</th>
+      <td>[Service ServiceEntry]</td>
+    </tr>
+    <tr>
+      <th>Description</th>
+      <td><p>When set on a resource, specifies the namespace of the waypoint selected by
+<code>istio.io/waypoint-backend</code>.</p>
+
+<p>Must be used only with <code>istio.io/waypoint-backend</code> and is independent
+of <code>istio.io/use-waypoint-namespace</code>. Cross-namespace references must satisfy the waypoint&rsquo;s
+attachment permissions.</p>
+</td>
+    </tr>
+  </tbody>
+</table>
 <h2 id="IoIstioWaypointFor">istio.io/waypoint-for</h2>
 <table class="annotations">
   <tbody>

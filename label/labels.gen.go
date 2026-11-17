@@ -287,6 +287,42 @@ This must be set in addition to "istio.io/use-waypoint", when a cross-namespace 
 		},
 	}
 
+	IoIstioWaypointBackend = Instance {
+		Name:          "istio.io/waypoint-backend",
+		Description:   `When set on a resource, indicates that backend clusters and endpoints should be configured on
+the named waypoint, regardless of waypoint attachment status. Does not redirect traffic and
+does not create service filter chains or routes.
+
+The waypoint is assumed to be in the same namespace; for cross-namespace, see
+"istio.io/waypoint-backend-namespace".
+`,
+		FeatureStatus: Alpha,
+		Hidden:        false,
+		Deprecated:    false,
+		Resources: []ResourceTypes{
+			Service,
+			ServiceEntry,
+		},
+	}
+
+	IoIstioWaypointBackendNamespace = Instance {
+		Name:          "istio.io/waypoint-backend-namespace",
+		Description:   `When set on a resource, specifies the namespace of the waypoint selected by
+"istio.io/waypoint-backend".
+
+Must be used only with "istio.io/waypoint-backend" and is independent
+of "istio.io/use-waypoint-namespace". Cross-namespace references must satisfy the waypoint's
+attachment permissions.
+`,
+		FeatureStatus: Alpha,
+		Hidden:        false,
+		Deprecated:    false,
+		Resources: []ResourceTypes{
+			Service,
+			ServiceEntry,
+		},
+	}
+
 	IoIstioWaypointFor = Instance {
 		Name:          "istio.io/waypoint-for",
 		Description:   `When set on a waypoint (either by its specific "Gateway", or for the entire collection on the "GatewayClass"),
@@ -541,6 +577,8 @@ func AllResourceLabels() []*Instance {
 		&IoIstioUseWaypointCanary,
 		&IoIstioUseWaypointCanaryNamespace,
 		&IoIstioUseWaypointNamespace,
+		&IoIstioWaypointBackend,
+		&IoIstioWaypointBackendNamespace,
 		&IoIstioWaypointFor,
 		&NetworkingEnableAutoallocateIp,
 		&NetworkingGatewayPort,
